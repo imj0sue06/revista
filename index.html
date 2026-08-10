@@ -1450,6 +1450,90 @@
               deja de ser solo una herramienta y se convierte en capacidad organizacional.
             </p>
           </div>
+          <div class="closure-academic">
+            <div class="closure-academic-head">
+              <span class="eyebrow">Síntesis de la investigación</span>
+              <p>
+                Los dos artículos convergen en una misma idea: la tecnología produce valor cuando se
+                integra con personas preparadas, procesos claros y decisiones responsables.
+              </p>
+            </div>
+            <div class="closure-data-grid">
+              <article class="closure-data-card">
+                <span>01 / Talento</span>
+                <strong>94.40%</strong>
+                <p>
+                  Relación reportada entre la gestión del talento humano y la competitividad
+                  empresarial.
+                </p>
+                <small>Artículo 1 · Evidencia citada</small>
+              </article>
+              <article class="closure-data-card">
+                <span>02 / Administración</span>
+                <strong>4 funciones</strong>
+                <p>
+                  Planificar, organizar, dirigir y evaluar: el marco administrativo que convierte
+                  capacidades en resultados.
+                </p>
+                <small>Artículo 1 · Marco conceptual</small>
+              </article>
+              <article class="closure-data-card">
+                <span>03 / Entrega</span>
+                <strong>DORA</strong>
+                <p>
+                  Frecuencia, tiempo de entrega, calidad del cambio y recuperación para observar el
+                  rendimiento del software.
+                </p>
+                <small>Artículo 2 · Medición y aprendizaje</small>
+              </article>
+              <article class="closure-data-card">
+                <span>04 / Seguridad</span>
+                <strong>SSDF</strong>
+                <p>
+                  Preparar, proteger, producir y responder: la seguridad atraviesa todo el ciclo de
+                  desarrollo.
+                </p>
+                <small>Artículo 2 · NIST SSDF</small>
+              </article>
+            </div>
+            <div class="closure-conclusion-grid">
+              <article class="closure-conclusion-card">
+                <span>Conclusión · Artículo 1</span>
+                <h3>La competitividad se construye con personas.</h3>
+                <p>
+                  Una organización competitiva no solo adquiere tecnología: también prepara a las
+                  personas para interpretarla, usarla y mejorarla. En esa relación entre
+                  administración y talento aparece una ventaja difícil de copiar.
+                </p>
+              </article>
+              <article class="closure-conclusion-card">
+                <span>Conclusión · Artículo 2</span>
+                <h3>El software necesita eficiencia, innovación y confianza.</h3>
+                <p>
+                  El desarrollo de software aporta competitividad cuando conecta eficiencia,
+                  innovación y confianza. La tecnología se convierte en capacidad organizacional
+                  cuando las personas pueden adoptarla, mantenerla y protegerla.
+                </p>
+              </article>
+            </div>
+            <div class="closure-final">
+              <span>Conclusión</span>
+              <h3>
+                El software se vuelve capacidad cuando la organización puede adoptarlo, medirlo y
+                protegerlo.
+              </h3>
+              <p>
+                La gestión del talento aporta las condiciones humanas y administrativas; DORA ayuda
+                a observar la entrega; SSDF incorpora la seguridad. Juntos, los artículos muestran
+                que la competitividad no depende de usar más tecnología, sino de conectarla con una
+                estrategia que genere valor sostenible.
+              </p>
+              <div class="closure-pill-row">
+                <span>Personas</span><span>Procesos</span><span>Entrega</span><span>Seguridad</span
+                ><span>Aprendizaje</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -2378,6 +2462,57 @@
         }
       })();
     </script>
+    <style id="article-conclusion-compact-style-live">
+      .article1-conclusion-grid--compact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .article1-conclusion-grid--compact .article1-conclusion-card {
+        max-width: 760px;
+      }
+    </style>
+    <script id="article-conclusion-compact-live">
+      (() => {
+        const compact = () => {
+          const article1Grid = document.querySelector(".article1-conclusion-grid");
+          if (article1Grid && article1Grid.dataset.compact !== "1") {
+            article1Grid.dataset.compact = "1";
+            article1Grid.classList.add("article1-conclusion-grid--compact");
+            article1Grid.innerHTML = `
+          <article class="article1-conclusion-card">
+            <span class="eyebrow">Conclusi\u00f3n breve</span>
+            <p>
+              La gesti\u00f3n del talento crea las condiciones para que la organizaci\u00f3n innove, se adapte y
+              compita.
+            </p>
+          </article>
+        `;
+          }
+
+          const article2Conclusion = [
+            ...document.querySelectorAll(
+              "#manifiesto .article2-academic-reading .academic-analysis-card",
+            ),
+          ].find((card) => card.querySelector("h4")?.textContent.trim() === "Conclusi\u00f3n");
+
+          if (article2Conclusion && article2Conclusion.dataset.compact !== "1") {
+            article2Conclusion.dataset.compact = "1";
+            const heading = article2Conclusion.querySelector("h4");
+            const paragraph = article2Conclusion.querySelector("p");
+            if (heading) heading.textContent = "Conclusi\u00f3n breve";
+            if (paragraph) {
+              paragraph.textContent =
+                "El software aporta competitividad cuando conecta eficiencia, innovaci\u00f3n y confianza.";
+            }
+          }
+        };
+
+        compact();
+        const observer = new MutationObserver(compact);
+        observer.observe(document.body, { childList: true, subtree: true });
+        setTimeout(() => observer.disconnect(), 10000);
+      })();
+    </script>
   </body>
 </html>
 <style id="final-content-polish">
@@ -2505,6 +2640,161 @@
         `<section class="article1-academic-extension" aria-label="Desarrollo y cierre del Artículo 1"><div class="article1-extension-head"><div><span class="eyebrow">05 / Desarrollo y cierre</span><h3>La competitividad se construye con personas.</h3><p>El artículo no termina en la comparación entre sectores: también muestra cómo la gestión del talento se convierte en innovación, adaptación y capacidad organizacional.</p></div></div><div class="article1-extension-grid"><article class="article1-extension-card"><span class="eyebrow">01 / Actualidad</span><h4>Una gestión estratégica</h4><p>La globalización y la transformación digital exigen capacitación constante, liderazgo participativo y equipos capaces de adaptarse al cambio.</p></article><article class="article1-extension-card"><span class="eyebrow">02 / Dirección</span><h4>Organizar con propósito</h4><p>Planificar el personal, asignar funciones, coordinar, comunicar y evaluar permite conectar las competencias de cada persona con los objetivos de la empresa.</p></article><article class="article1-extension-card"><span class="eyebrow">03 / Análisis crítico</span><h4>Necesaria, no automática</h4><p>Gestionar bien el talento es una condición necesaria para competir, pero su impacto depende del contexto, la transparencia, la meritocracia y las condiciones institucionales.</p></article></div><div class="article1-conclusion-grid"><article class="article1-conclusion-card"><span class="eyebrow">Conclusión</span><p>La gestión eficiente del talento humano es más que un trámite administrativo: crea las condiciones para que la organización innove, se adapte y se diferencie.</p></article><article class="article1-conclusion-card"><span class="eyebrow">Implicaciones futuras</span><p>Las empresas deberán invertir en aprendizaje continuo, liderazgo y evaluación para responder a un entorno cada vez más digital y cambiante.</p></article></div><details class="article1-references"><summary>Referencias del artículo</summary><ol><li>Celis, D. H. et al. (2022). <em>Administración eficiente del talento humano para la mejora competitiva de las empresas.</em></li><li>Pazmiño, A. M. A. et al. (2020). <em>Administración de empresas: Elementos básicos.</em></li><li>Quispe Torres, R. M. y Contreras Rivera, R. J. (2026). <em>Desafíos y perspectivas de la gestión estratégica del talento humano en organizaciones públicas.</em></li></ol></details></section>`,
       );
     }
+  })();
+</script>
+<style id="closure-academic-style">
+  .closure-academic {
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .closure-academic-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .closure-academic-head p {
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .closure-data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .closure-data-card {
+    min-height: 208px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(19, 29, 40, 0.78), rgba(8, 14, 22, 0.62));
+  }
+  .closure-data-card > span,
+  .closure-final > span {
+    color: var(--aurora-lime);
+    font: 10px var(--mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .closure-data-card strong {
+    display: block;
+    margin-top: 34px;
+    color: #fff;
+    font: 600 clamp(1.8rem, 3vw, 3rem) / 0.95 var(--display);
+    letter-spacing: -0.06em;
+  }
+  .closure-data-card p {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .closure-data-card small {
+    display: block;
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.38);
+    font: 9px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .closure-conclusion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .closure-conclusion-card {
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .closure-conclusion-card > span {
+    color: var(--aurora-lime);
+    font: 10px var(--mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .closure-conclusion-card h3 {
+    margin-top: 22px;
+    color: #fff;
+    font: 600 clamp(1.35rem, 2.5vw, 2.3rem) / 1 var(--display);
+    letter-spacing: -0.05em;
+  }
+  .closure-conclusion-card p {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .closure-final {
+    margin-top: 26px;
+    padding: clamp(24px, 4vw, 42px);
+    border: 1px solid rgba(185, 237, 102, 0.24);
+    border-radius: 24px;
+    background: linear-gradient(120deg, rgba(185, 237, 102, 0.08), rgba(139, 120, 232, 0.1));
+  }
+  .closure-final h3 {
+    max-width: 880px;
+    margin-top: 16px;
+    color: #fff;
+    font: 600 clamp(1.8rem, 4vw, 3.8rem) / 0.98 var(--display);
+    letter-spacing: -0.065em;
+  }
+  .closure-final p {
+    max-width: 760px;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .closure-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .closure-pill-row span {
+    padding: 8px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.62);
+    font: 10px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 900px) {
+    .closure-data-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .closure-conclusion-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 650px) {
+    .closure-academic-head {
+      display: block;
+    }
+    .closure-academic-head p {
+      margin-top: 16px;
+    }
+    .closure-data-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script id="closure-academic-data">
+  (() => {
+    const container = document.querySelector("#cierre .max-w-7xl, #final .max-w-7xl");
+    if (!container || container.querySelector(".closure-academic")) return;
+    const closure = document.createElement("div");
+    closure.className = "closure-academic";
+    closure.innerHTML = `<div class="closure-academic-head"><span class="eyebrow">Síntesis de la investigación</span><p>Los dos artículos convergen en una misma idea: la tecnología produce valor cuando se integra con personas preparadas, procesos claros y decisiones responsables.</p></div><div class="closure-data-grid"><article class="closure-data-card"><span>01 / Talento</span><strong>94.40%</strong><p>Relación reportada entre la gestión del talento humano y la competitividad empresarial.</p><small>Artículo 1 · Evidencia citada</small></article><article class="closure-data-card"><span>02 / Administración</span><strong>4 funciones</strong><p>Planificar, organizar, dirigir y evaluar: el marco administrativo que convierte capacidades en resultados.</p><small>Artículo 1 · Marco conceptual</small></article><article class="closure-data-card"><span>03 / Entrega</span><strong>DORA</strong><p>Frecuencia, tiempo de entrega, calidad del cambio y recuperación para observar el rendimiento del software.</p><small>Artículo 2 · Medición y aprendizaje</small></article><article class="closure-data-card"><span>04 / Seguridad</span><strong>SSDF</strong><p>Preparar, proteger, producir y responder: la seguridad atraviesa todo el ciclo de desarrollo.</p><small>Artículo 2 · NIST SSDF</small></article></div><div class="closure-final"><span>Conclusión</span><h3>El software se vuelve capacidad cuando la organización puede adoptarlo, medirlo y protegerlo.</h3><p>La gestión del talento aporta las condiciones humanas y administrativas; DORA ayuda a observar la entrega; SSDF incorpora la seguridad. Juntos, los artículos muestran que la competitividad no depende de usar más tecnología, sino de conectarla con una estrategia que genere valor sostenible.</p><div class="closure-pill-row"><span>Personas</span><span>Procesos</span><span>Entrega</span><span>Seguridad</span><span>Aprendizaje</span></div></div>`;
+    container.append(closure);
   })();
 </script>
 <style id="visual-fix-typography">
@@ -7192,5 +7482,56 @@
     };
     sync();
     setInterval(sync, 180);
+  })();
+</script>
+<style id="article-conclusion-compact-style">
+  .article1-conclusion-grid--compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article1-conclusion-grid--compact .article1-conclusion-card {
+    max-width: 760px;
+  }
+</style>
+<script id="article-conclusion-compact">
+  (() => {
+    const compact = () => {
+      const article1Grid = document.querySelector(".article1-conclusion-grid");
+      if (article1Grid && article1Grid.dataset.compact !== "1") {
+        article1Grid.dataset.compact = "1";
+        article1Grid.classList.add("article1-conclusion-grid--compact");
+        article1Grid.innerHTML = `
+          <article class="article1-conclusion-card">
+            <span class="eyebrow">Conclusión breve</span>
+            <p>
+              La gestión del talento crea las condiciones para que la organización innove, se adapte y
+              compita.
+            </p>
+          </article>
+        `;
+      }
+
+      const article2Conclusion = [
+        ...document.querySelectorAll(
+          "#manifiesto .article2-academic-reading .academic-analysis-card",
+        ),
+      ].find((card) => card.querySelector("h4")?.textContent.trim() === "Conclusión");
+
+      if (article2Conclusion && article2Conclusion.dataset.compact !== "1") {
+        article2Conclusion.dataset.compact = "1";
+        const heading = article2Conclusion.querySelector("h4");
+        const paragraph = article2Conclusion.querySelector("p");
+        if (heading) heading.textContent = "Conclusión breve";
+        if (paragraph) {
+          paragraph.textContent =
+            "El software aporta competitividad cuando conecta eficiencia, innovación y confianza.";
+        }
+      }
+    };
+
+    compact();
+    const observer = new MutationObserver(compact);
+    observer.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 10000);
   })();
 </script>
